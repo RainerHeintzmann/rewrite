@@ -474,13 +474,18 @@ head symbols per rule skips most rules of a large list without running the
 matcher. With these features the rule above translates almost one to one:
 
 \begin{lstlisting}
-ADDSPEC RubiRules : IF NIN(Xv,O_a,O_b), (neq(P_m,(-1)))
-        Int(((O_a)+((O_b)*(Xv)))^(P_m),Xv) = ...
+ADDSPEC RubiRules : IF NIN(_Xv,_O_a,_O_b,_P_m), (neq(_P_m,(-1)))
+        Int(((_O_a)+((_O_b)*(_Xv)))^(_P_m),_Xv) = ...
 \end{lstlisting}
 
-Here \texttt{P\_m} is a required and \texttt{O\_a}, \texttt{O\_b} are
-optional pattern variables. One rule covers $(a+bx)^m$, $(bx+a)^m$, $(a+x)^m$,
-$(bx)^m$ and $x^m$, with numeric or symbolic coefficients.
+Here \texttt{\_P\_m} is a required and \texttt{\_O\_a}, \texttt{\_O\_b} are
+optional pattern variables, and \texttt{\_Xv} stands for the integration
+variable; all of them are declared of sort \texttt{number}, so they match any
+term. \texttt{neq(u,v)}, like Rubi's \texttt{NeQ}, is true unless $u$ and $v$
+are known to be equal, so the rule applies to a symbolic exponent as well:
+$\int x^m\,dx$ gives \texttt{x\^{}(1+m)/(1+m)}. One rule covers $(a+bx)^m$,
+$(bx+a)^m$, $(a+x)^m$, $(bx)^m$ and $x^m$, with numeric or symbolic
+coefficients.
 
 \subsection{Automatic translation}
 
@@ -968,8 +973,7 @@ sorts of its operator variants, so for example $e^x$ is not known to be
 positive. Nothing checks that a rule set
 terminates or is confluent~\cite{baader1998term}, and the order of rules
 matters; the safeguards against loops in rule lists are heuristics.
-Numeric conditions such as $m\ne-1$ do not hold for symbolic $m$, which is
-more conservative than Rubi. Error messages are minimal.
+Error messages are minimal.
 
 \paragraph{Related work.} Rule-based simplification is at the core of
 Mathematica~\cite{mathematica} and of Rubi~\cite{rich2018rubi}. General
